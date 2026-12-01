@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Бар «Варвара» на Бутырской, 46с1: российский крафт от 290 ₽, русская кухня к пиву.">
+<title>Бар «Варвара»</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+/* Layout: sticky scroll-stage with a mug that fills as you scroll → red plate-menu wall → white Gzhel-ink calculator → contacts.
+   One committed look (brand red + Gzhel blue + beer gold), same in light and dark. */
+:root{
+  --red:#C8000A;        /* exact red of the menu-card photos */
+  --red-deep:#6A0007;
+  --red-ink:#3A0004;
+  --white:#FFFFFF;
+  --paper:#FBF7F4;
+  --gzhel:#1D3C8F;      /* blue of the plates */
+  --gzhel-soft:#E6ECF8;
+  --gold:#F3B23A;
+  --gold-deep:#C8741A;
+  --foam:#FFF5E2;
+  --muted-on-red:rgba(255,255,255,.72);
+  --muted-on-white:#5B6480;
+  --display:"Ruslan Display","Georgia",serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--red-deep);color:var(--white);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--red-deep)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .3s}
+.top.solid{background:rgba(106,0,7,.92);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;letter-spacing:.04em}
+.brand svg{width:34px;height:26px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-weight:600;font-size:14px}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1}
+.open-pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.open-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CE38B;margin-right:6px;vertical-align:1px}
+.open-pill.closed i{background:#FFB4B4}
+@media (max-width:640px){.top nav a:not(.keep){display:none}.top nav{gap:12px}}
+
+/* ---------- story stage ---------- */
+#story{position:relative;height:460svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 45%,var(--red) 0%,#A10008 45%,var(--red-deep) 100%)}
+.stage .pattern{position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M60 10c18 8 30 22 30 40H30c0-18 12-32 30-40z'/%3E%3Cpath d='M60 70l8 14-8 14-8-14z'/%3E%3C/g%3E%3C/svg%3E")}
+.mug-box{position:absolute;left:50%;top:56%;width:min(62vw,38svh);aspect-ratio:400/560;transform:translate(-50%,-50%) translateX(var(--mx,0)) scale(var(--ms,1)) rotate(var(--mr,0deg));transform-origin:50% 60%;will-change:transform}
+.mug-box svg{width:100%;height:100%;overflow:visible}
+.bub{animation:rise linear infinite;transform-box:fill-box}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-420px)}}
+
+.word{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 76px);text-align:center;pointer-events:none}
+.word h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(48px,11vw,132px);line-height:.9;letter-spacing:.02em;text-shadow:0 6px 40px rgba(58,0,4,.45)}
+.word p{margin:.6em 0 0;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(11px,1.4vw,14px);color:var(--muted-on-red)}
+.caps{position:absolute;left:0;right:0;bottom:calc(3svh + env(safe-area-inset-bottom,0px));display:grid;place-items:center;pointer-events:none}
+.cap{grid-area:1/1;max-width:min(560px,90vw);text-align:center;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.cap.on{opacity:1;transform:none}
+.cap b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(26px,3.6vw,44px);text-shadow:0 4px 24px rgba(58,0,4,.6);line-height:1.05;text-wrap:balance}
+.cap span{display:block;margin-top:.5em;color:var(--white);text-shadow:0 2px 12px rgba(58,0,4,.7);font-size:clamp(14px,1.6vw,17px)}
+.hint{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-on-red);transition:opacity .4s}
+.hint::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:currentColor;animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.sw{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.1em;pointer-events:none;font-family:var(--display);font-size:clamp(30px,4.6vw,64px);line-height:1}
+.sw.l{right:calc(50% + min(31vw,19svh) + 4vw);align-items:flex-end;text-align:right}
+.sw.r{left:calc(50% + min(31vw,19svh) + 7vw);align-items:flex-start}
+.sw .w{opacity:0;transform:translateY(.4em);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);text-shadow:0 4px 24px rgba(58,0,4,.5);white-space:nowrap}
+.sw .w.on{opacity:1;transform:none}
+.sw .gold{color:var(--gold)}
+.sw .big{font-size:1.35em}
+@media (max-width:820px){
+  .sw{top:calc(env(safe-area-inset-top,0px) + 76px + clamp(48px,11vw,132px) + 14px);transform:none;font-size:clamp(22px,6.2vw,34px)}
+  .sw .big{font-size:1.2em}
+  .sw.l{right:auto;left:max(16px,env(safe-area-inset-left,0px));align-items:flex-start;text-align:left}
+  .sw.r{left:auto;right:max(16px,env(safe-area-inset-right,0px));align-items:flex-end;text-align:right}
+}
+.tick{opacity:0;transition:opacity .35s}
+.tick.on{opacity:1}
+.tick.on:last-child text{fill:var(--gold)}
+.tick.on:last-child path{stroke:var(--gold)}
+
+/* ---------- menu ---------- */
+#menu{background:var(--red);padding-block:96px 120px;position:relative}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:36px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6.5vw,84px);line-height:.95;margin:0;text-wrap:balance}
+.lede{max-width:46ch;margin:0;color:var(--muted-on-red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:5;padding-block:10px;background:var(--red)}
+.tab{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:var(--white);border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px}
+.tab{text-decoration:none}
+.msec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 130px)}
+.msec + .msec{margin-top:80px}
+.mhead{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;padding-bottom:14px;border-bottom:1.5px solid rgba(255,255,255,.35)}
+.mh{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,56px);margin:0;line-height:1}
+.mc{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-on-red)}
+.tab[aria-current="true"]{background:var(--white);color:var(--red);border-color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:40px 28px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.dish h3{font-size:15px}.price{font-size:21px}.add{padding:8px 11px;font-size:13px}.buy{flex-wrap:wrap}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.tab{flex:none}}
+.dish{display:flex;flex-direction:column;gap:10px;min-width:0}
+.plate{position:relative;aspect-ratio:1;max-width:100%;border-radius:22px;overflow:hidden;background:#B30009}
+.plate img{position:absolute;top:5%;height:90%;width:auto;max-width:none;left:50%;transform:translateX(-50%);filter:drop-shadow(0 14px 16px rgba(58,0,4,.45));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.plate.cut-L img{left:0;transform:none;top:0;height:100%}
+.plate.cut-R img{left:auto;right:0;transform:none;top:0;height:100%}
+.plate.cut-F img{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.dish:hover .plate.cut-F img{transform:scale(1.06)}
+.dish:hover .plate img{transform:translateX(-50%) scale(1.05) rotate(-3deg)}
+.dish:hover .plate.cut-L img,.dish:hover .plate.cut-R img{transform:scale(1.04)}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+.dl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.dl .dn b{display:block;font-size:17px}
+.dl .dn span{font-size:13px;color:var(--muted-on-red)}
+.dl .dp{font-family:var(--display);font-size:22px;white-space:nowrap}
+.dl .add{padding:7px 12px}
+.dish h3{margin:0;font-size:17px;line-height:1.25;font-weight:700;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted-on-red)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.price{font-family:var(--display);font-size:26px;line-height:1}
+.add{border:0;background:var(--white);color:var(--gzhel);border-radius:99px;padding:9px 14px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:transform .15s}
+.add:active{transform:scale(.94)}
+.add .q{background:var(--gzhel);color:var(--white);border-radius:99px;min-width:20px;height:20px;padding:0 5px;font-size:12px;display:inline-grid;place-items:center}
+.bar-note{margin-top:56px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:22px 26px;border:1.5px solid rgba(255,255,255,.35);border-radius:22px}
+.bar-note b{font-family:var(--display);font-weight:400;font-size:26px}
+.bar-note p{margin:0;color:var(--muted-on-red);flex:1 1 280px}
+
+/* ---------- calculator ---------- */
+
+#table h2{color:var(--gzhel)}
+#table .eyebrow{color:var(--red);opacity:1}
+#table .lede{color:var(--muted-on-white)}
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.card{min-width:0}
+.card{background:var(--white);border:1.5px solid var(--gzhel-soft);border-radius:26px;padding:22px}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.list-head h3{margin:0;font-size:18px;color:var(--gzhel)}
+.ghost{border:1.5px solid var(--gzhel-soft);background:transparent;color:var(--gzhel);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--gzhel-soft)}
+.row:last-child{border-bottom:0}
+.row .th{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--gzhel-soft)}
+.row .nm{font-weight:700;font-size:15px;line-height:1.25;min-width:0}
+.row .nm small{display:block;font-weight:500;color:var(--muted-on-white);font-size:12.5px}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--gzhel-soft);border-radius:99px}
+.step button{border:0;background:transparent;color:var(--gzhel);width:32px;height:32px;font-size:18px;font-weight:700;border-radius:50%}
+.step output{min-width:22px;text-align:center;font-weight:800}
+.row .sum{font-weight:800;min-width:72px;text-align:right}
+.empty{padding:28px 6px;color:var(--muted-on-white);text-align:center}
+.empty svg{width:56px;display:block;margin:0 auto 10px}
+
+.sumcard{background:var(--gzhel);color:var(--white);border-color:var(--gzhel)}
+.total{font-family:var(--display);font-size:clamp(32px,3.6vw,44px);line-height:1.05;margin:6px 0 8px}
+.sumcard .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;font-weight:700}
+.guests{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 4px;padding:14px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.guests .step{border-color:rgba(255,255,255,.35)}
+.guests .step button{color:var(--white)}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pp div{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px}
+.pp b{display:block;font-size:24px;font-weight:800}
+.pp span{font-size:12.5px;opacity:.8}
+.macro{margin-top:18px}
+.mbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.15)}
+.mbar i{display:block;height:100%;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.fine{font-size:12px;opacity:.72;margin:14px 0 0}
+
+/* ---------- visit ---------- */
+#visit{background:var(--red-deep);padding-block:90px 60px}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px}
+.visit h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 12px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.hours li.today{font-weight:800}
+.hours li.today span:first-child::after{content:" · сегодня";font-weight:500;opacity:.7}
+.btn{display:inline-block;margin-top:16px;background:var(--white);color:var(--red);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:99px}
+.big-koko{display:flex;justify-content:center;margin:70px 0 24px;opacity:.95}
+.big-koko svg{width:min(240px,50vw)}
+footer{text-align:center;font-size:13px;color:var(--muted-on-red)}
+
+/* ---------- floating table bar ---------- */
+  display:flex;align-items:center;gap:14px;background:var(--gzhel);color:var(--white);border-radius:99px;padding:8px 8px 8px 18px;box-shadow:0 12px 40px rgba(29,60,143,.45);max-width:calc(100% - 32px);white-space:nowrap}
+
+
+/* ---------- «Мой стол»: pill + sheet, как на сайте Черёмухи ---------- */
+.veil{position:fixed;inset:0;background:rgba(58,0,4,.55);backdrop-filter:blur(4px);z-index:70}
+.sheet{position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,calc(100% - 32px));max-height:calc(100svh - 48px);overflow:auto;
+  background:var(--paper);color:var(--red-ink);border-radius:28px;padding:26px;box-shadow:0 30px 80px rgba(58,0,4,.5)}
+.sheet h2{color:var(--gzhel);font-size:clamp(34px,5vw,52px)}
+.sheet .lede{color:var(--muted-on-white);margin-top:6px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.x{border:1.5px solid var(--gzhel-soft);background:var(--white);color:var(--gzhel);width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;flex:none}
+.sheet .sumcard{position:static}
+.pay{margin:16px 0 0;font-size:15px}
+.pay b{font-size:19px}
+.ghost.light{margin-top:14px;color:var(--white);border-color:rgba(255,255,255,.4)}
+@media (max-width:600px){.sheet{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;border-radius:26px 26px 0 0;max-height:92svh;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px))}}
+.pill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);z-index:40;border:0;
+  display:flex;align-items:center;gap:12px;background:var(--gzhel);color:var(--white);border-radius:99px;padding:8px 20px 8px 8px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 40px rgba(29,60,143,.45);white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill.away{transform:translate(-50%,160%)}
+.pill .cnt{background:var(--white);color:var(--gzhel);border-radius:99px;min-width:34px;height:34px;display:grid;place-items:center;padding:0 8px;font-size:15px}
+.pill.bump .cnt{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.25)}}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:41;background:var(--white);color:var(--gzhel);font-weight:700;font-size:14px;padding:9px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(58,0,4,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bub,.hint::after{animation:none}
+  .cap,.mug-box{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="kokoMask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="140">
+      <path fill="#fff" d="M100 0C146 6 192 40 194 92V130Q194 138 186 138H176Q170 138 168 132C158 98 132 76 100 76S42 98 32 132Q30 138 24 138H14Q6 138 6 130V92C8 40 54 6 100 0Z"/>
+      <path fill="#000" d="M100 13L107 25L100 37L93 25Z"/>
+      <g fill="#000">
+        <rect x="94" y="42" width="12" height="25" rx="2"/>
+        <rect x="94" y="42" width="12" height="25" rx="2" transform="rotate(-24 100 112)"/>
+        <rect x="94" y="42" width="12" height="25" rx="2" transform="rotate(24 100 112)"/>
+        <rect x="94" y="44" width="12" height="23" rx="2" transform="rotate(-48 100 112)"/>
+        <rect x="94" y="44" width="12" height="23" rx="2" transform="rotate(48 100 112)"/>
+      </g>
+    </mask>
+    <symbol id="koko" viewBox="0 0 200 140"><rect width="200" height="140" fill="currentColor" mask="url(#kokoMask)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#story" aria-label="Варвара, наверх"><svg aria-hidden="true"><use href="#koko"/></svg>Варвара</a>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#table" id="navTable">Мой стол</a>
+      <a href="#visit">Как найти</a>
+      <span class="open-pill keep" id="openPill"><i></i><span id="openTxt">открыто</span></span>
+    </nav>
+  </div>
+</header>
+
+<section id="story" aria-label="Варвара">
+  <div class="stage">
+    <div class="pattern"></div>
+
+    <div class="word" id="word">
+      <h1>Варвара</h1>
+      <p>Пивной бар · Бутырская, 46с1</p>
+    </div>
+
+    <div class="sw l" aria-hidden="true">
+      <span class="w" data-at="0.10">Пиво</span>
+      <span class="w" data-at="0.17">только</span>
+      <span class="w" data-at="0.24">российский</span>
+    </div>
+    <div class="sw r" aria-hidden="true">
+      <span class="w gold" data-at="0.31">крафт</span>
+      <span class="w" data-at="0.38">от</span>
+      <span class="w gold big" data-at="0.45"><b class="num" id="cnt">290</b>&nbsp;₽</span>
+    </div>
+
+    <div class="mug-box" id="mugBox">
+      <svg viewBox="0 0 400 560" role="img" aria-label="Кружка пива наполняется при прокрутке">
+        <defs>
+          <clipPath id="glassIn"><path d="M86 116H314L300 468Q298 484 282 484H118Q102 484 100 468Z"/></clipPath>
+          <clipPath id="liqClip"><rect id="liqClipRect" x="0" y="484" width="400" height="200"/></clipPath>
+          <linearGradient id="beer" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#FFD36B"/>
+            <stop offset=".45" stop-color="#F3B23A"/>
+            <stop offset="1" stop-color="#C8741A"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- handle -->
+        <path d="M312 176C392 168 404 214 400 282C396 356 372 392 300 398" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="24" stroke-linecap="round"/>
+        <path d="M312 176C392 168 404 214 400 282C396 356 372 392 300 398" fill="none" stroke="#6A0007" stroke-width="8" stroke-linecap="round" opacity=".25"/>
+        <!-- glass back -->
+        <path d="M76 104H324L308 472Q305 498 280 498H120Q95 498 92 472Z" fill="rgba(255,255,255,.08)"/>
+        <!-- beer -->
+        <g clip-path="url(#glassIn)">
+          <rect id="beerRect" x="60" y="484" width="280" height="420" fill="url(#beer)"/>
+          <g clip-path="url(#liqClip)" fill="#FFF2C9" opacity=".75">
+            <circle class="bub" cx="130" cy="500" r="3" style="animation-duration:3.2s"/>
+            <circle class="bub" cx="160" cy="520" r="2" style="animation-duration:2.6s;animation-delay:-1s"/>
+            <circle class="bub" cx="190" cy="510" r="3.5" style="animation-duration:3.8s;animation-delay:-2s"/>
+            <circle class="bub" cx="215" cy="530" r="2" style="animation-duration:2.9s;animation-delay:-.4s"/>
+            <circle class="bub" cx="240" cy="505" r="2.6" style="animation-duration:3.4s;animation-delay:-1.7s"/>
+            <circle class="bub" cx="268" cy="515" r="2" style="animation-duration:2.4s;animation-delay:-.9s"/>
+            <circle class="bub" cx="146" cy="540" r="2.2" style="animation-duration:3.6s;animation-delay:-2.6s"/>
+            <circle class="bub" cx="228" cy="545" r="3" style="animation-duration:4s;animation-delay:-3s"/>
+            <circle class="bub" cx="282" cy="535" r="2.4" style="animation-duration:3.1s;animation-delay:-1.3s"/>
+            <circle class="bub" cx="118" cy="525" r="1.8" style="animation-duration:2.7s;animation-delay:-2.2s"/>
+          </g>
+        </g>
+        <!-- foam -->
+        <path id="foam" d="" fill="#FFF5E2"/>
+        <!-- glass front: facets and rim -->
+        <g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-linejoin="round">
+          <path d="M76 104H324L308 472Q305 498 280 498H120Q95 498 92 472Z"/>
+        </g>
+        <g stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none">
+          <path d="M134 130L138 470"/><path d="M200 130V472"/><path d="M266 130L262 470"/>
+        </g>
+        <rect x="104" y="140" width="22" height="300" rx="11" fill="url(#shine)" opacity=".6"/>
+        <g id="ticks" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="24" fill="#fff">
+          <g class="tick" data-y="416"><path d="M96 416h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="70" y="422" text-anchor="end">0,1 л</text></g>
+          <g class="tick" data-y="348"><path d="M93 348h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="68" y="354" text-anchor="end">0,2 л</text></g>
+          <g class="tick" data-y="280"><path d="M91 280h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="66" y="286" text-anchor="end">0,3 л</text></g>
+          <g class="tick" data-y="212"><path d="M89 212h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="64" y="218" text-anchor="end">0,4 л</text></g>
+          <g class="tick" data-y="150"><path d="M87 150h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="62" y="156" text-anchor="end" font-size="30">0,5 л</text></g>
+        </g>
+        <!-- kokoshnik crown that lands on the foam -->
+        <g id="crown" style="color:var(--white)">
+          <use href="#koko" x="130" y="-10" width="140" height="98"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="caps" aria-live="polite">
+      <div class="cap" data-from="0.06" data-to="0.30"><b>Открываем краны</b><span>Свежее разливное от российских пивоварен.</span></div>
+      <div class="cap" data-from="0.30" data-to="0.56"><b>Русская кухня к пиву</b><span>Пельмени, утиная ножка, грузди в сметане, джерки и сеты намазок.</span></div>
+      <div class="cap" data-from="0.56" data-to="0.80"><b>Наливаем честные 0,5</b><span>Пиво до риски, пена сверху. Пол-литра значит пол-литра.</span></div>
+      <div class="cap" data-from="0.80" data-to="1.01"><b>Заходите на кружку</b><span>Бутырская, 46с1 · пн–пт 12–23, сб 14–00</span></div>
+    </div>
+    <div class="hint" id="hint">Листайте</div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Кухня</p>
+        <h2>Меню</h2>
+      </div>
+      <p class="lede">Цены как в зале, КБЖУ на порцию. Нажмите «+ в мой стол», и внизу посчитаем калории, белки, жиры, углеводы и сумму.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Разделы меню" id="tabs"></div>
+    <div id="msecs"></div>
+    <div class="bar-note">
+      <b>Российский крафт · от 290 ₽</b>
+      <p>На кранах только российские крафтовые пивоварни. Сорта меняются вместе с кранами, поэтому актуальную карту спросите у бармена.</p>
+    </div>
+  </div>
+</section>
+
+<div class="veil" id="veil" hidden></div>
+<section id="table" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head">
+    <div>
+      <h2 id="sheetTitle">Мой стол</h2>
+      <p class="lede">Считаем сумму и КБЖУ всего, что вы выбрали</p>
+    </div>
+    <button class="x" type="button" id="closeSheet" aria-label="Закрыть">×</button>
+  </div>
+  <div class="calc">
+    <div class="card">
+      <ul class="rows" id="rows"></ul>
+    </div>
+    <div class="card sumcard" aria-live="polite">
+      <div class="lbl">Весь стол</div>
+      <div class="total num" id="total">0 ккал</div>
+      <div class="legend num" id="legendAll"></div>
+      <div class="guests">
+        <div><div style="font-weight:800">Нас за столом</div><div style="font-size:13px;opacity:.75">поделим поровну</div></div>
+        <div class="step"><button type="button" id="gMinus" aria-label="Меньше гостей">−</button><output id="gOut" class="num">1</output><button type="button" id="gPlus" aria-label="Больше гостей">+</button></div>
+      </div>
+      <div class="pp">
+        <div><b class="num" id="ppKcal">0</b><span>ккал на человека</span></div>
+        <div><b class="num" id="ppRub">0 ₽</b><span>с человека</span></div>
+      </div>
+      <div class="macro">
+        <div class="mbar" id="mbar"><i style="background:#FFD36B"></i><i style="background:#FF8A8A"></i><i style="background:#9FD3FF"></i></div>
+        <div class="legend num" id="legend"></div>
+      </div>
+      <p class="pay num">Ориентировочно к оплате: <b id="pay">0 ₽</b></p>
+      <p class="fine" id="fine"></p>
+      <button class="ghost light" id="clearBtn" type="button">Очистить</button>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="visit">
+      <div>
+        <p class="eyebrow">Адрес</p>
+        <h3>Бутырская, 46с1</h3>
+        <p style="color:var(--muted-on-red);margin:0">Москва. Заходите со двора, ищите белый кокошник на красном.</p>
+        <a class="btn" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D1%83%D1%82%D1%8B%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2046%D1%811" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+      </div>
+      <div>
+        <p class="eyebrow">Часы работы</p>
+        <ul class="hours num" id="hours">
+          <li data-d="1"><span>Понедельник</span><span>12:00–23:00</span></li>
+          <li data-d="2"><span>Вторник</span><span>12:00–23:00</span></li>
+          <li data-d="3"><span>Среда</span><span>12:00–23:00</span></li>
+          <li data-d="4"><span>Четверг</span><span>12:00–23:00</span></li>
+          <li data-d="5"><span>Пятница</span><span>12:00–23:00</span></li>
+          <li data-d="6"><span>Суббота</span><span>14:00–00:00</span></li>
+          <li data-d="0"><span>Воскресенье</span><span>выходной</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Доставка</p>
+        <h3>Кухня на дом</h3>
+        <p style="color:var(--muted-on-red);margin:0">Скоро в Яндекс Еде: курьером или самовывозом. Без алкоголя, такие правила.</p>
+      </div>
+    </div>
+    <div class="big-koko" aria-hidden="true"><svg viewBox="0 0 200 140" style="color:var(--white)"><use href="#koko"/></svg></div>
+    <footer>© Бар «Варвара» · Москва, Бутырская, 46с1</footer>
+  </div>
+</section>
+
+<button class="pill" id="pill" type="button" aria-haspopup="dialog"><span class="cnt num" id="pillCnt">0</span><span class="pl">Мой стол</span><span class="num" id="pillKcal">0 ккал</span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  // ---------- data: hall prices, KBJU per 100 g ----------
+  const D = [
+    // id, cat, name, outText, grams, price, img, kcal, p, f, c
+    ["gruzdi","snacks","Грузди в сметане с чесночным хумусом","205 г",205,470,1,157.6,5.5,7.2,18.1],
+    ["batat","warm","Батат фри с соусом руй","150/30 г",180,300,2,210.8,2.6,11.7,21.7],
+    ["krevetki","warm","Креветки в панировке с цитрусовым соусом","100/30 г",130,480,3,260.9,6.9,17.5,17.2],
+    ["grenki","warm","Гренки чесночные со сметанным соусом","100/30 г",130,350,4,292,5,13,19],
+    ["krokety","warm","Гречневые крокеты с копчёной сметаной","200 г",200,420,5,292,10.5,16.2,26.1],
+    ["shariki","warm","Сырные шарики с малиновым чатни","150/30 г",180,430,6,222.2,9,8.4,26],
+    ["namazki","snacks","Сет намазок: грузди с хумусом, бабагануш, паштет из сельди, смалец","450 г",450,760,7,191.9,5.5,8.3,23],
+    ["jerky-m","snacks","Мясные джерки (курица или говядина) с орешками","60/60 г",120,400,8,null],
+    ["jerky-s","snacks","Морские джерки (кальмар или осьминог) с орехами","60/60 г",120,440,9,null],
+    ["kapusta","snacks","Квашеная капуста с клюквой и ялтинским луком","200 г",200,300,10,19,1.8,0.1,4.4],
+    ["pirozhki","warm","Пирожочки Варвары","170/40 г",210,440,19,174,5.3,10.3,14.8],
+    ["borsch","soups","Борщ с уткой","350/50 г",400,450,11,51,4,2.4,8.9],
+    ["gorokh","soups","Суп гороховый на копчёных рёбрышках","360/60 г",420,450,12,102.2,3.4,4.9,11.4],
+    ["utka","hot","Утиная ножка с кислой капустой и сливой","200/100 г",300,730,13,152.1,13.3,2.2,11.3],
+    ["rvanoe","hot","Рваное мясо с гречневой кашей и лесными грибами","280 г",280,690,14,176.1,9.1,9.6,13.4],
+    ["pelm-k","hot","Пельмени куриные в брусничном соусе","270 г",270,480,15,215,8.6,10.8,21.1],
+    ["pelm-g","hot","Пельмени говяжьи в соусе руй","235 г",235,500,16,305.4,7.9,19.5,20.3],
+    ["vareniki","hot","Вареники с картофелем и грибами в сливочном соусе","270 г",270,430,17,196.5,5,9.7,24.3],
+    ["sendvich","hot","Сэндвич с рваной говядиной","300 г",300,510,18,224.4,8,5.9,35],
+    ["sudak","hot","Судак в кляре с картофелем","330 г",330,700,20,197,10.3,8.2,19.5],
+    ["kupaty","hot","Купаты с тушёной капустой и сливой","150/120/30 г",300,630,21,319,28.4,17.4,11.4],
+    ["draniki","hot","Картофельные драники с беконом","260/30 г",290,510,22,252.1,4.1,21.8,10.6],
+    ["lim","drinks","Лимонад классический: лимон, мята, сироп, газировка","400 мл",0,300,0,null],
+    ["violet","drinks","Фиалковый матча: фиалковый кордиал, матча, тоник","400 мл",0,300,0,null],
+    ["cherem","drinks","Лимонад черёмуховый","400 мл",0,300,0,null],
+    ["mors-s","drinks","Морс ягодный","250 мл",0,100,0,null],
+    ["mors-l","drinks","Морс ягодный","400 мл",0,200,0,null],
+    ["ulun","drinks","Холодный молочный улун","400 мл",0,300,0,null],
+    ["tea","drinks","Чай листовой: чёрный, зелёный, травяной, улун","400 мл",0,280,0,null],
+  ].map(r => ({id:r[0],cat:r[1],name:r[2],out:r[3],g:r[4],price:r[5],img:r[6],
+      k: r[7]==null?null:{kcal:r[7],p:r[8],f:r[9],c:r[10]}}));
+  const byId = Object.fromEntries(D.map(d=>[d.id,d]));
+  const CATS = [["snacks","Закуски"],["warm","Тёплое"],["hot","Горячее"],["soups","Супы"],["drinks","Без градуса"]];
+  const rub = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g," ") + " ₽";
+  const portion = d => d.k ? {kcal:d.k.kcal*d.g/100,p:d.k.p*d.g/100,f:d.k.f*d.g/100,c:d.k.c*d.g/100} : null;
+  const imgSrc = d => d.img ? `img/${String(d.img).padStart(2,"0")}.webp` : "";
+  const CUT = {1:"R",13:"L",14:"L",15:"R",16:"L",17:"L",18:"R",7:"F",8:"F",9:"F"};
+
+  // ---------- state ----------
+  let st = {items:{},guests:1};
+  try { const s = JSON.parse(localStorage.getItem("varvara-table")||"null"); if (s && s.items) st = s; } catch(e){}
+  const save = () => { try { localStorage.setItem("varvara-table", JSON.stringify(st)); } catch(e){} };
+
+  // ---------- menu ----------
+  const tabs = document.getElementById("tabs"), msecs = document.getElementById("msecs");
+  CATS.forEach(([k,l],ix) => {
+    const b = document.createElement("a"); b.className="tab"; b.href="#m-"+k; b.textContent=l; b.dataset.k=k;
+    b.setAttribute("aria-current", ix===0); tabs.appendChild(b);
+  });
+  const drinkIcon = `<svg viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"><path d="M16 14h32l-4 40a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><path d="M18 26h28"/><circle cx="28" cy="38" r="2" fill="white"/><circle cx="36" cy="46" r="1.6" fill="white"/><path d="M38 14l6-8"/></svg>`;
+  const addBtn = d => `<button class="add" type="button" data-id="${d.id}" aria-label="Добавить в мой стол: ${d.name}">+ в мой стол${st.items[d.id]?` <span class="q">${st.items[d.id]}</span>`:""}</button>`;
+  const dishCard = d => { const p = portion(d); return `<article class="dish">
+        <div class="plate${CUT[d.img]?" cut-"+CUT[d.img]:""}"><img src="${imgSrc(d)}" alt="${d.name}" loading="lazy"></div>
+        <h3>${d.name}</h3>
+        <div class="meta num"><span>${d.out}</span>${p?`<span>${Math.round(p.kcal)} ккал</span><span>Б${Math.round(p.p)} Ж${Math.round(p.f)} У${Math.round(p.c)}</span>`:"<span>КБЖУ уточняется</span>"}</div>
+        <div class="buy"><span class="price num">${d.price} ₽</span>${addBtn(d)}</div></article>`; };
+  const drinkRow = d => { const [n,...rest]=d.name.split(": ");
+        return `<li><div class="dn"><b>${n}</b><span>${rest.length?rest.join(": ")+" · ":""}${d.out}</span></div><span class="dp num">${d.price} ₽</span>${addBtn(d)}</li>`; };
+  function renderMenu(){
+    msecs.innerHTML = CATS.map(([k,l]) => { const items=D.filter(d=>d.cat===k);
+      return `<section class="msec" id="m-${k}" aria-label="${l}"><div class="mhead"><h3 class="mh">${l}</h3><span class="mc num">${items.length} ${plural(items.length,["позиция","позиции","позиций"])}</span></div>` +
+        (k==="drinks" ? `<ul class="dl">${items.map(drinkRow).join("")}</ul>` : `<div class="grid">${items.map(dishCard).join("")}</div>`) + `</section>`; }).join("");
+  }
+  // highlight the tab of the section in view
+  const secObs = new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current", t.dataset.k===e.target.id.slice(2))); } }); },{rootMargin:"-45% 0px -50% 0px"});
+  const observeSecs = () => document.querySelectorAll(".msec").forEach(x=>secObs.observe(x));
+  document.getElementById("menu").addEventListener("click", e => {
+    const b = e.target.closest(".add"); if(!b) return;
+    st.items[b.dataset.id] = (st.items[b.dataset.id]||0)+1; changed();
+    toast("+ " + byId[b.dataset.id].name); const pl=document.getElementById("pill"); pl.classList.remove("bump"); void pl.offsetWidth; pl.classList.add("bump");
+  });
+
+  // ---------- calculator ----------
+  const rows = document.getElementById("rows");
+  const sheet=document.getElementById("table"), veil=document.getElementById("veil");
+  let lastFocus=null;
+  function openSheet(){ lastFocus=document.activeElement; sheet.hidden=false; veil.hidden=false; document.body.style.overflow="hidden"; document.getElementById("closeSheet").focus(); }
+  function closeSheet(){ sheet.hidden=true; veil.hidden=true; document.body.style.overflow=""; lastFocus?.focus?.(); }
+  document.getElementById("pill").onclick=openSheet;
+  document.getElementById("navTable").onclick=e=>{e.preventDefault();openSheet();};
+  document.getElementById("closeSheet").onclick=closeSheet; veil.onclick=closeSheet;
+  addEventListener("keydown",e=>{ if(e.key==="Escape" && !sheet.hidden) closeSheet(); });
+  let tt; function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),1600); }
+  document.getElementById("clearBtn").onclick = () => { st.items={}; changed(); };
+  document.getElementById("gMinus").onclick = () => { st.guests=Math.max(1,st.guests-1); changed(); };
+  document.getElementById("gPlus").onclick = () => { st.guests=Math.min(30,st.guests+1); changed(); };
+  rows.addEventListener("click", e => {
+    const b = e.target.closest("button[data-d]"); if(!b) return;
+    const id=b.dataset.id;
+    st.items[id]=(st.items[id]||0)+Number(b.dataset.d); if(st.items[id]<=0) delete st.items[id]; changed();
+  });
+  function renderCalc(){
+    const ids = Object.keys(st.items).filter(id=>byId[id]);
+    if(!ids.length){
+      rows.innerHTML = `<li class="empty"><svg viewBox="0 0 200 140" style="color:var(--gzhel)"><use href="#koko"/></svg>Стол пока пустой. Нажмите «+ в мой стол» у блюда в меню.</li>`;
+    } else {
+      rows.innerHTML = ids.map(id => { const d=byId[id], q=st.items[id];
+        return `<li class="row">${d.img?`<img class="th" src="${imgSrc(d)}" alt="" style="object-fit:contain;padding:2px">`:`<span class="th"></span>`}
+          <div class="nm">${d.name}<small>${d.out} · ${d.price} ₽</small></div>
+          <div class="step"><button type="button" data-id="${id}" data-d="-1" aria-label="Убрать одну порцию">−</button><output class="num">${q}</output><button type="button" data-id="${id}" data-d="1" aria-label="Добавить порцию">+</button></div>
+          <div class="sum num">${rub(d.price*q)}</div></li>`; }).join("");
+    }
+    let sum=0, n=0, K={kcal:0,p:0,f:0,c:0}, unknown=[];
+    ids.forEach(id => { const d=byId[id], q=st.items[id]; sum+=d.price*q; n+=q; const p=portion(d);
+      if(p){ for(const k in K) K[k]+=p[k]*q; } else { if(d.cat!=="drinks") unknown.push("джерки"); }; });
+    const g = st.guests;
+    const kc=n=>Math.round(n).toLocaleString("ru-RU");
+    const gr=n=>(Math.round(n*10)/10).toLocaleString("ru-RU");
+    document.getElementById("total").textContent = kc(K.kcal) + " ккал";
+    document.getElementById("legendAll").innerHTML = `<span style="--c:#FFD36B">Белки ${gr(K.p)} г</span><span style="--c:#FF8A8A">Жиры ${gr(K.f)} г</span><span style="--c:#9FD3FF">Углеводы ${gr(K.c)} г</span>`;
+    document.getElementById("gOut").textContent = g;
+    document.getElementById("ppRub").textContent = rub(sum/g);
+    document.getElementById("ppKcal").textContent = kc(K.kcal/g);
+    document.getElementById("pay").textContent = rub(sum);
+    const e = K.p*4+K.f*9+K.c*4 || 1;
+    const parts=[K.p*4/e,K.f*9/e,K.c*4/e];
+    [...document.getElementById("mbar").children].forEach((i,ix)=> i.style.width = (K.kcal?parts[ix]*100:0)+"%");
+    document.getElementById("legend").innerHTML = g>1 ?
+      `<span style="--c:#FFD36B">Б ${gr(K.p/g)} г</span><span style="--c:#FF8A8A">Ж ${gr(K.f/g)} г</span><span style="--c:#9FD3FF">У ${gr(K.c/g)} г</span><span style="opacity:.7">на человека</span>` : `<span style="opacity:.7">Доля белков, жиров и углеводов в калориях</span>`;
+    const u=[...new Set(unknown)];
+    document.getElementById("fine").textContent = (u.length?`Без КБЖУ: ${u.join(" и ")}. `:"") + "Напитки в калориях не учитываем. " + "Значения ориентировочные, по карточкам меню. Это не заказ: оформить его можно у официанта или бармена.";
+    document.getElementById("pillCnt").textContent = n;
+    document.getElementById("pillKcal").textContent = kc(K.kcal) + " ккал";
+  }
+  function plural(n,f){const a=n%10,b=n%100;return f[(a===1&&b!==11)?0:(a>=2&&a<=4&&(b<10||b>=20))?1:2]}
+  function changed(){ save(); renderMenu(); observeSecs(); renderCalc(); }
+
+  // pill hides on the first screen of the story, like a product page
+  const pillAway=()=>document.getElementById("pill").classList.toggle("away", scrollY < document.getElementById("menu").offsetTop - innerHeight*0.7);
+  addEventListener("scroll",pillAway,{passive:true});
+
+  // ---------- open now (Moscow time) ----------
+  (function(){
+    const now=new Date(Date.now()+ (new Date().getTimezoneOffset()+180)*60000);
+    const d=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+    const open = (d>=1&&d<=5&&h>=12&&h<23) || (d===6&&h>=14);
+    const pill=document.getElementById("openPill");
+    pill.classList.toggle("closed",!open);
+    document.getElementById("openTxt").textContent = open ? "открыто" : "закрыто";
+    document.querySelector(`#hours li[data-d="${d}"]`)?.classList.add("today");
+  })();
+
+  // ---------- scroll story ----------
+  const story=document.getElementById("story"), box=document.getElementById("mugBox");
+  const beer=document.getElementById("beerRect"), liq=document.getElementById("liqClipRect"), foam=document.getElementById("foam");
+  const crown=document.getElementById("crown"), word=document.getElementById("word"), hint=document.getElementById("hint"), top=document.getElementById("top");
+  const caps=[...document.querySelectorAll(".cap")], sws=[...document.querySelectorAll(".sw .w")], ticks=[...document.querySelectorAll(".tick")], cnt=document.getElementById("cnt");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const ss=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+  const xAt=y=>{const t=(cl(y,116,484)-116)/368;return [86+14*t,314-14*t]};
+  function foamPath(yTop,thick){
+    const [l,r]=xAt(Math.max(yTop,116)); const over=yTop<116?6:0;
+    const L=l-over, R=r+over, bottom=yTop+thick, n=7, w=(R-L)/n;
+    let d=`M${L} ${bottom} L${L} ${yTop+8}`;
+    for(let i=0;i<n;i++){const x0=L+i*w, x1=x0+w; const bump = 9 + ((i*37)%5);
+      d+=` Q${x0+w/2} ${yTop-bump} ${x1} ${yTop+8}`;}
+    d+=` L${R} ${bottom} Z`; return d;
+  }
+  let ticking=false;
+  function frame(){
+    ticking=false;
+    const max=story.offsetHeight-innerHeight;
+    const p = reduce ? 0.86 : cl((scrollY-story.offsetTop)/max);
+    const fill=ss(0.04,0.58,p);
+    const y=484-fill*340;           // liquid surface
+    beer.setAttribute("y",y); liq.setAttribute("y",y);
+    const head = fill>0.02 ? 10 + 30*ss(0.45,0.72,p) : 0;
+    const foamTop = y - head*0.55;
+    foam.setAttribute("d", head ? foamPath(foamTop, head) : "");
+    // crown drops onto the foam
+    const drop=ss(0.62,0.80,p);
+    const crownY = (foamTop-78) * drop + (-420)*(1-drop);
+    crown.setAttribute("transform",`translate(0 ${crownY+10})`);
+    crown.style.opacity = drop;
+    // mug motion
+    const tilt=(1-ss(0.0,0.25,p))*-9;
+    const s=1-0.1*ss(0.86,1,p);
+    box.style.setProperty("--mr",tilt+"deg");
+    box.style.setProperty("--ms",s);
+    word.style.opacity = 1;
+    word.querySelector("p").style.opacity = 1-ss(0.03,0.12,p);
+    hint.style.opacity = 1-ss(0.01,0.05,p);
+    sws.forEach(w=>w.classList.toggle("on", p>=+w.dataset.at));
+    cnt.textContent = Math.round(290*ss(0.45,0.58,p));
+    ticks.forEach(t=>t.classList.toggle("on", fill>0.01 && y <= +t.dataset.y + 2));
+    caps.forEach(c=>c.classList.toggle("on", p>=+c.dataset.from && p<+c.dataset.to));
+    top.classList.toggle("solid", scrollY > story.offsetTop+max-10);
+  }
+  addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(frame);} },{passive:true});
+  addEventListener("resize",frame);
+
+  renderMenu(); observeSecs(); renderCalc(); frame(); pillAway();
+})();
+</script>
+
+</body>
+</html>
